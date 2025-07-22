@@ -27,4 +27,11 @@ class DefaultTimeLogRepositoryImpl : TimeLogRepository {
                 emptyList()
             }
         } ?: emptyList()
+
+    override fun deleteTimeEntries(timeEntries: List<TimeEntry>) {
+        val allEntries = readAllEntries().toMutableList()
+        allEntries.removeAll(timeEntries.toSet())
+        val updatedJsonString = json.encodeToString(allEntries)
+        writeJsonToStorage(updatedJsonString)
+    }
 }
