@@ -8,10 +8,20 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.twotone.Delete
+import androidx.compose.material.icons.twotone.DeleteSweep
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -21,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import com.jyotimoykashyap.trackie.models.TimeEntry
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
+import org.jetbrains.compose.ui.tooling.preview.Preview
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
@@ -78,7 +89,7 @@ fun LogEntryItem(entry: TimeEntry) {
 
 // The new Logbook screen Composable
 @Composable
-fun LogbookScreen(logs: List<TimeEntry>) {
+fun LogbookScreen(logs: List<TimeEntry>, onClearPreviousDaysLogs: () -> Unit) {
     if (logs.isEmpty()) {
         Box(
             modifier = Modifier.fillMaxSize(),
@@ -87,12 +98,14 @@ fun LogbookScreen(logs: List<TimeEntry>) {
             Text("No time entries logged yet.", style = MaterialTheme.typography.headlineMedium)
         }
     } else {
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(16.dp)
-        ) {
-            items(logs) { entry ->
-                LogEntryItem(entry)
+        Column(modifier = Modifier.fillMaxSize()) {
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(16.dp)
+            ) {
+                items(logs) { entry ->
+                    LogEntryItem(entry)
+                }
             }
         }
     }
