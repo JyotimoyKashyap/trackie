@@ -48,6 +48,9 @@ kotlin {
             implementation(libs.kotlinx.serialization)
             implementation(libs.kotlinx.datetime)
             implementation(libs.material.icons.extended)
+            implementation(libs.material.adaptive)
+            implementation(libs.material.adaptive.layout)
+            implementation(libs.material.adaptive.navigation)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
