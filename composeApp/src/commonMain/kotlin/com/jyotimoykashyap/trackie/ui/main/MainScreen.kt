@@ -55,7 +55,6 @@ fun MainScreen(viewModel: TimerViewModel) {
             Scaffold { contentPadding ->
                 Column (modifier = Modifier
                     .padding(contentPadding)
-                    .padding(top = 24.dp, bottom = 24.dp, start = 16.dp, end = 16.dp)
                 ) {
                     // Content area that switches based on the selected tab
                     when (selectedTab) {

@@ -1,13 +1,18 @@
 package com.jyotimoykashyap.trackie.ui
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
 import androidx.compose.material3.adaptive.layout.ListDetailPaneScaffold
 import androidx.compose.material3.adaptive.layout.ListDetailPaneScaffoldRole
 import androidx.compose.material3.adaptive.navigation.rememberListDetailPaneScaffoldNavigator
 import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import com.jyotimoykashyap.trackie.models.DateEntry
 import com.jyotimoykashyap.trackie.ui.components.LogDetailPane
 import com.jyotimoykashyap.trackie.ui.components.LogListPane
+import com.jyotimoykashyap.trackie.ui.components.PaneDragHandle
 import kotlinx.coroutines.launch
 
 
@@ -22,15 +27,20 @@ fun LogbookScreen(logs: List<DateEntry>, onClearPreviousDaysLogs: () -> Unit) {
     ListDetailPaneScaffold(
         scaffoldState = scaffoldState.scaffoldState,
         listPane = {
-            LogListPane(
-                dateEntries = logs,
-                onClick = {
-                    selectedDate = it
-                    scope.launch {
-                        scaffoldState.navigateTo(ListDetailPaneScaffoldRole.Detail)
+            Column(
+                modifier = Modifier
+                    .padding(top = 16.dp, bottom = 16.dp, start = 8.dp, end = 8.dp)
+            ) {
+                LogListPane(
+                    dateEntries = logs,
+                    onClick = {
+                        selectedDate = it
+                        scope.launch {
+                            scaffoldState.navigateTo(ListDetailPaneScaffoldRole.Detail)
+                        }
                     }
-                }
-            )
+                )
+            }
         },
         directive = scaffoldState.scaffoldDirective,
         detailPane = {
@@ -41,7 +51,7 @@ fun LogbookScreen(logs: List<DateEntry>, onClearPreviousDaysLogs: () -> Unit) {
             })
         },
         paneExpansionDragHandle = {
-
+            PaneDragHandle()
         },
     )
 }
