@@ -3,6 +3,7 @@ package com.jyotimoykashyap.trackie.ui.main
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableStateOf
+import com.jyotimoykashyap.trackie.models.DateEntry
 import com.jyotimoykashyap.trackie.models.TimeEntry
 import com.jyotimoykashyap.trackie.repository.DefaultTimeLogRepositoryImpl
 import kotlinx.coroutines.CoroutineScope
@@ -28,7 +29,7 @@ class TimerViewModel {
     private val _elapsedTime = mutableStateOf(0L) // in seconds
     private var startTime: Instant? = null
     // Add state for holding the log entries
-    private val _logEntries = mutableStateOf<List<TimeEntry>>(emptyList())
+    private val _logEntries = mutableStateOf<List<DateEntry>>(emptyList())
 
     // --- Publicly Exposed State ---
     val isRunning: State<Boolean> = _isRunning
@@ -37,7 +38,7 @@ class TimerViewModel {
         formatTime(_elapsedTime.value)
     }
     // Expose the log entries to the UI
-    val logEntries: State<List<TimeEntry>> = _logEntries
+    val logEntries: State<List<DateEntry>> = _logEntries
 
     init {
         // Load logs when the ViewModel is created

@@ -6,18 +6,15 @@ import androidx.compose.material3.adaptive.layout.ListDetailPaneScaffoldRole
 import androidx.compose.material3.adaptive.navigation.rememberListDetailPaneScaffoldNavigator
 import androidx.compose.runtime.*
 import com.jyotimoykashyap.trackie.models.DateEntry
-import com.jyotimoykashyap.trackie.models.TimeEntry
 import com.jyotimoykashyap.trackie.ui.components.LogDetailPane
 import com.jyotimoykashyap.trackie.ui.components.LogListPane
-import com.jyotimoykashyap.trackie.util.PreviewMockData
 import kotlinx.coroutines.launch
 
 
 
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @Composable
-fun LogbookScreen(logs: List<TimeEntry>, onClearPreviousDaysLogs: () -> Unit) {
-    val dateEntries = PreviewMockData.generateDummyData()
+fun LogbookScreen(logs: List<DateEntry>, onClearPreviousDaysLogs: () -> Unit) {
     val scaffoldState = rememberListDetailPaneScaffoldNavigator()
     var selectedDate by remember { mutableStateOf<DateEntry?>(null) }
     val scope = rememberCoroutineScope()
@@ -26,7 +23,7 @@ fun LogbookScreen(logs: List<TimeEntry>, onClearPreviousDaysLogs: () -> Unit) {
         scaffoldState = scaffoldState.scaffoldState,
         listPane = {
             LogListPane(
-                dateEntries = dateEntries,
+                dateEntries = logs,
                 onClick = {
                     selectedDate = it
                     scope.launch {
