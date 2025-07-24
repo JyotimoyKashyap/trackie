@@ -17,6 +17,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.jyotimoykashyap.trackie.models.DateEntry
+import kotlin.time.Duration.Companion.seconds
 
 
 @Composable
@@ -48,7 +49,7 @@ fun LogListPane(dateEntries: List<DateEntry>, onClick: (DateEntry) -> Unit) {
                         )
                     },
                     supportingContent = {
-                        Text("${dateEntry.timeEntries.size} time entries")
+                        Text(text = calculateTimeLoggedPerDay(dateEntry))
                     },
                     trailingContent = {
                         BadgeView(
@@ -71,6 +72,29 @@ fun LogListPane(dateEntries: List<DateEntry>, onClick: (DateEntry) -> Unit) {
                     colors = ListItemDefaults.colors()
                 )
             }
+        }
+    }
+}
+
+private fun calculateTimeLoggedPerDay(dateEntry: DateEntry) : String {
+    val totalSeconds = dateEntry.timeEntries.sumOf { it.durationInSeconds }
+
+    if (totalSeconds == 0L) {
+        return "0s logged"
+    }
+
+    val totalDuration = totalSeconds.seconds
+
+    // The lambda parameters are (hours, minutes, seconds, nanoseconds).
+    // This fixes the bug where components were being read incorrectly.
+    return totalDuration.toComponents { hours, minutes, seconds, _ ->
+        when {
+            // If more than an hour, show hours and minutes
+            hours > 0 -> "${hours}h ${minutes}m logged"
+            // If less than an hour but more than a minute, show minutes and seconds
+            minutes > 0 -> "${minutes}m ${seconds}s logged"
+            // If less than a minute, show only seconds
+            else -> "${seconds}s logged"
         }
     }
 }
