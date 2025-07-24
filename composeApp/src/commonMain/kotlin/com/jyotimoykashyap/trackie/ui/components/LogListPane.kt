@@ -30,15 +30,10 @@ fun LogListPane(dateEntries: List<DateEntry>, onClick: (DateEntry) -> Unit) {
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        // 2. Iterate over each group (each month)
         groupedByMonth.forEach { (monthYear, entriesInMonth) ->
-
-            // 3. Create a sticky header for the current month
             stickyHeader {
                 MonthHeader(text = monthYear)
             }
-
-            // 4. List all items belonging to that month
             items(entriesInMonth) { dateEntry ->
                 PlatformContextMenuArea(
                     items = {
@@ -95,15 +90,10 @@ private fun calculateTimeLoggedPerDay(dateEntry: DateEntry) : String {
 
     val totalDuration = totalSeconds.seconds
 
-    // The lambda parameters are (hours, minutes, seconds, nanoseconds).
-    // This fixes the bug where components were being read incorrectly.
     return totalDuration.toComponents { hours, minutes, seconds, _ ->
         when {
-            // If more than an hour, show hours and minutes
             hours > 0 -> "${hours}h ${minutes}m logged"
-            // If less than an hour but more than a minute, show minutes and seconds
             minutes > 0 -> "${minutes}m ${seconds}s logged"
-            // If less than a minute, show only seconds
             else -> "${seconds}s logged"
         }
     }
