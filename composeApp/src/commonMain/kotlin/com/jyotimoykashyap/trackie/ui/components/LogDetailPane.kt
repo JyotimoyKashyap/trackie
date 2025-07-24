@@ -14,14 +14,20 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.jyotimoykashyap.trackie.models.DateEntry
+import com.jyotimoykashyap.trackie.models.TimeEntry
+import kotlinx.datetime.LocalDate
 
 
 @Composable
-fun LogDetailPane(selectedDate: DateEntry?, onBackClick: () -> Unit) {
-    selectedDate?.let { dateEntry ->
+fun LogDetailPane(selectedDate: LocalDate?, dateEntries: List<DateEntry>, onBackClick: () -> Unit, deleteTimeEntry: (TimeEntry) -> Unit) {
+    val selectedDateEntry = dateEntries.find { it.localDate == selectedDate }
+    selectedDateEntry?.let { dateEntry ->
         Column(modifier = Modifier.fillMaxSize()) {
             // Back button is important for navigation on small screens
             IconButton(
@@ -47,7 +53,7 @@ fun LogDetailPane(selectedDate: DateEntry?, onBackClick: () -> Unit) {
                 }
                 items(dateEntry.timeEntries) { timeEntry ->
                     // Reuse your existing LogEntryItem composable
-                    LogEntryItem(timeEntry)
+                    LogEntryItem(timeEntry, deleteEntry = deleteTimeEntry)
                 }
             }
         }

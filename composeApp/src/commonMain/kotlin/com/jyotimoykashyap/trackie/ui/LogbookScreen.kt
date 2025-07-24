@@ -10,18 +10,19 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.jyotimoykashyap.trackie.models.DateEntry
+import com.jyotimoykashyap.trackie.models.TimeEntry
 import com.jyotimoykashyap.trackie.ui.components.LogDetailPane
 import com.jyotimoykashyap.trackie.ui.components.LogListPane
 import com.jyotimoykashyap.trackie.ui.components.PaneDragHandle
 import kotlinx.coroutines.launch
-
+import kotlinx.datetime.LocalDate
 
 
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @Composable
-fun LogbookScreen(logs: List<DateEntry>, onClearPreviousDaysLogs: () -> Unit) {
+fun LogbookScreen(logs: List<DateEntry>, deleteTimeEntry: (TimeEntry) -> Unit) {
     val scaffoldState = rememberListDetailPaneScaffoldNavigator()
-    var selectedDate by remember { mutableStateOf<DateEntry?>(null) }
+    var selectedDateId by remember { mutableStateOf<LocalDate?>(null) }
     val scope = rememberCoroutineScope()
 
     ListDetailPaneScaffold(
@@ -34,7 +35,7 @@ fun LogbookScreen(logs: List<DateEntry>, onClearPreviousDaysLogs: () -> Unit) {
                 LogListPane(
                     dateEntries = logs,
                     onClick = {
-                        selectedDate = it
+                        selectedDateId = it.localDate
                         scope.launch {
                             scaffoldState.navigateTo(ListDetailPaneScaffoldRole.Detail)
                         }
@@ -44,11 +45,16 @@ fun LogbookScreen(logs: List<DateEntry>, onClearPreviousDaysLogs: () -> Unit) {
         },
         directive = scaffoldState.scaffoldDirective,
         detailPane = {
-            LogDetailPane(selectedDate, onBackClick = {
-                scope.launch {
-                    scaffoldState.navigateBack()
-                }
-            })
+            LogDetailPane(
+                selectedDate = selectedDateId,
+                onBackClick = {
+                    scope.launch {
+                        scaffoldState.navigateBack()
+                    }
+                },
+                deleteTimeEntry = deleteTimeEntry,
+                dateEntries = logs
+            )
         },
         paneExpansionDragHandle = {
             PaneDragHandle()

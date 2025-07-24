@@ -1,16 +1,22 @@
 package com.jyotimoykashyap.trackie.ui.components
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.twotone.Delete
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.jyotimoykashyap.trackie.models.TimeEntry
 import kotlinx.datetime.TimeZone
@@ -21,27 +27,44 @@ import kotlin.time.Instant
 
 @OptIn(ExperimentalTime::class)
 @Composable
-fun LogEntryItem(entry: TimeEntry) {
+fun LogEntryItem(entry: TimeEntry, deleteEntry: (TimeEntry) -> Unit) {
     Card(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp)
+        modifier = Modifier.wrapContentWidth().padding(vertical = 6.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+            contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+        ),
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Text(
-                text = entry.description,
-                style = MaterialTheme.typography.headlineMedium
-            )
-            Spacer(Modifier.height(8.dp))
-            Text(
-                text = "Duration: ${entry.durationInSeconds.seconds}",
-                style = MaterialTheme.typography.bodyMedium,
-                color = Color.Gray
-            )
-            Spacer(Modifier.height(4.dp))
-            Text(
-                text = "Completed: ${formatInstant(entry.endTime)}",
-                style = MaterialTheme.typography.labelMedium,
-                color = Color.Gray
-            )
+        Row {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Text(
+                    text = entry.description,
+                    style = MaterialTheme.typography.headlineMedium
+                )
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = "Duration: ${entry.durationInSeconds.seconds}",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = "Start time: ${formatInstant(entry.startTime)}",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+            }
+            Column {
+                IconButton(onClick = {
+                    // delete that time entry
+                    deleteEntry(entry)
+                }) {
+                    Icon(
+                        imageVector = Icons.TwoTone.Delete,
+                        contentDescription = null,
+                    )
+                }
+            }
         }
     }
 }

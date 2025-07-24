@@ -3,6 +3,7 @@ package com.jyotimoykashyap.trackie.ui.main
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.lifecycle.ViewModel
 import com.jyotimoykashyap.trackie.models.DateEntry
 import com.jyotimoykashyap.trackie.models.TimeEntry
 import com.jyotimoykashyap.trackie.repository.DefaultTimeLogRepositoryImpl
@@ -19,7 +20,7 @@ import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
 @OptIn(ExperimentalTime::class)
-class TimerViewModel {
+class TimerViewModel : ViewModel() {
     private val repository = DefaultTimeLogRepositoryImpl()
     private var timerJob: Job? = null
     private val viewModelScope = CoroutineScope(Dispatchers.Default)
@@ -56,6 +57,11 @@ class TimerViewModel {
         } else {
             startTimer()
         }
+    }
+
+    fun deleteTimeEntry(timeEntry: TimeEntry) = viewModelScope.launch {
+        repository.deleteTimeEntries(listOf(timeEntry))
+        loadLogEntries()
     }
 
     private fun startTimer() {

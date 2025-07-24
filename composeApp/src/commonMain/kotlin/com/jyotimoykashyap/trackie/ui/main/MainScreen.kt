@@ -59,7 +59,12 @@ fun MainScreen(viewModel: TimerViewModel) {
                     // Content area that switches based on the selected tab
                     when (selectedTab) {
                         0 -> TimerScreen(viewModel) // We'll extract the timer UI into this
-                        1 -> LogbookScreen(viewModel.logEntries.value, onClearPreviousDaysLogs = { })
+                        1 -> LogbookScreen(
+                            viewModel.logEntries.value,
+                            deleteTimeEntry = {
+                                viewModel.deleteTimeEntry(it)
+                            },
+                        )
                     }
                 }
             }
