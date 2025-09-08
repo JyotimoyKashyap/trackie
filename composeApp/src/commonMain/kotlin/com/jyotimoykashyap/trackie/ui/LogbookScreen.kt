@@ -2,6 +2,7 @@ package com.jyotimoykashyap.trackie.ui
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
 import androidx.compose.material3.adaptive.layout.ListDetailPaneScaffold
 import androidx.compose.material3.adaptive.layout.ListDetailPaneScaffoldRole
@@ -32,15 +33,20 @@ fun LogbookScreen(logs: List<DateEntry>, deleteTimeEntry: (TimeEntry) -> Unit) {
                 modifier = Modifier
                     .padding(top = 16.dp, bottom = 16.dp, start = 8.dp, end = 8.dp)
             ) {
-                LogListPane(
-                    dateEntries = logs,
-                    onClick = {
-                        selectedDateId = it.localDate
-                        scope.launch {
-                            scaffoldState.navigateTo(ListDetailPaneScaffoldRole.Detail)
+                if (logs.isNotEmpty()) {
+                    LogListPane(
+                        dateEntries = logs,
+                        onClick = {
+                            selectedDateId = it.localDate
+                            scope.launch {
+                                scaffoldState.navigateTo(ListDetailPaneScaffoldRole.Detail)
+                            }
                         }
-                    }
-                )
+                    )
+                }
+                else {
+                    Text(text = "No Work Log Entries Found", modifier = Modifier.padding(top = 8.dp))
+                }
             }
         },
         directive = scaffoldState.scaffoldDirective,
