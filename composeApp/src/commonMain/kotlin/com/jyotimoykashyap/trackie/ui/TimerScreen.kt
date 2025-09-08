@@ -1,5 +1,6 @@
 package com.jyotimoykashyap.trackie.ui
 
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -7,8 +8,15 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -53,17 +61,23 @@ fun TimerScreen(viewModel: TimerViewModel) {
 
         Spacer(Modifier.height(32.dp))
 
-        // Start/Stop Button
-        Button(
+        IconButton(
             onClick = { viewModel.toggleTimer() },
-            modifier = Modifier.fillMaxWidth().height(50.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = if (isRunning) Color(0xFFD32F2F) else Color(0xFF388E3C),
-                contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+            modifier = Modifier
+                .wrapContentSize()
+                .border(1.dp, Color.Gray, CircleShape)
+                .size(100.dp),
+            colors = IconButtonDefaults.iconButtonColors(
+                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer
             ),
             enabled = description.isNotBlank() || isRunning
         ) {
-            Text(if (isRunning) "STOP" else "START", fontSize = 18.sp)
+            Icon(
+                imageVector = if (isRunning) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                contentDescription = "Icon Button",
+                modifier = Modifier
+            )
         }
     }
 }
