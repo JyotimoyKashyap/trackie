@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   # This job builds the app and pushes it to the gh-pages branch
-  build:
+  build-deploy-web-app:
     if: github.ref == 'refs/heads/main' # Only run this job for pushes to main
     runs-on: ubuntu-latest
     steps:
@@ -36,3 +36,48 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./composeApp/build/dist/wasmJs/productionExecutable
           publish_branch: gh-pages # Explicitly push to gh-pages
+
+    # Job 2: Builds the desktop artifacts for Windows and macOS
+  build-desktop:
+    if: github.ref == 'refs/heads/main'
+    # Use a matrix strategy to run this job on multiple operating systems
+    strategy:
+      matrix:
+        os: [ macos-latest, windows-latest ]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      # Conditional step to build the .dmg on macOS
+      - name: Build macOS (.dmg)
+        if: matrix.os == 'macos-latest'
+        run: ./gradlew :composeApp:packageDmg
+
+      # Conditional step to build the .msi on Windows
+      - name: Build Windows (.msi)
+        if: matrix.os == 'windows-latest'
+        run: ./gradlew :composeApp:packageMsi
+        shell: bash
+
+      # Conditional step to upload the .dmg artifact
+      - name: Upload macOS Artifact
+        if: matrix.os == 'macos-latest'
+        uses: actions/upload-artifact@v4
+        with:
+          name: trackie-macos-dmg
+          path: composeApp/build/compose/binaries/main/dmg/
+
+      # Conditional step to upload the .msi artifact
+      - name: Upload Windows Artifact
+        if: matrix.os == 'windows-latest'
+        uses: actions/upload-artifact@v4
+        with:
+          name: trackie-windows-msi
+          path: composeApp/build/compose/binaries/main/msi/
