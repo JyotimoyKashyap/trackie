@@ -1,9 +1,11 @@
-package com.jyotimoykashyap.trackie.models
+package com.jyotimoykashyap.trackie.domain.entity
 
+import androidx.compose.runtime.Stable
 import kotlinx.datetime.LocalDate
 import kotlinx.serialization.Serializable
 
 @Serializable
+@Stable
 data class DateEntry(
     val localDate: LocalDate,
     val timeEntries: List<TimeEntry>,

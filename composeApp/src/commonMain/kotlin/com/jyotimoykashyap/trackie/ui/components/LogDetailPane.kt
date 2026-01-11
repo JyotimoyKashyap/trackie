@@ -16,13 +16,18 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.jyotimoykashyap.trackie.models.DateEntry
-import com.jyotimoykashyap.trackie.models.TimeEntry
+import com.jyotimoykashyap.trackie.domain.entity.DateEntry
+import com.jyotimoykashyap.trackie.domain.entity.TimeEntry
 import kotlinx.datetime.LocalDate
 
 
 @Composable
-fun LogDetailPane(selectedDate: LocalDate?, dateEntries: List<DateEntry>, onBackClick: () -> Unit, deleteTimeEntry: (TimeEntry) -> Unit) {
+fun LogDetailPane(
+    selectedDate: LocalDate?,
+    dateEntries: List<DateEntry>,
+    onBackClick: () -> Unit,
+    deleteTimeEntry: (TimeEntry) -> Unit
+) {
     val selectedDateEntry = dateEntries.find { it.localDate == selectedDate }
     selectedDateEntry?.let { dateEntry ->
         Column(modifier = Modifier.fillMaxSize()) {

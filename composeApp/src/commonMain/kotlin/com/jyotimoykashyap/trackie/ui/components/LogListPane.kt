@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CornerSize
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -17,7 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.jyotimoykashyap.trackie.models.DateEntry
+import com.jyotimoykashyap.trackie.domain.entity.DateEntry
 import com.jyotimoykashyap.trackie.ui.models.CommonContextMenuItem
 import kotlin.time.Duration.Companion.seconds
 
@@ -81,7 +80,7 @@ fun LogListPane(dateEntries: List<DateEntry>, onClick: (DateEntry) -> Unit) {
     }
 }
 
-private fun calculateTimeLoggedPerDay(dateEntry: DateEntry) : String {
+private fun calculateTimeLoggedPerDay(dateEntry: DateEntry): String {
     val totalSeconds = dateEntry.timeEntries.sumOf { it.durationInSeconds }
 
     if (totalSeconds == 0L) {
