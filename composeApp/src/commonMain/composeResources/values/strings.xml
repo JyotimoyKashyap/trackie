@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <string name="app_name">Trackie</string>
+    <string name="timer_input_question">What are you working on?</string>
+    <string name="no_work_found">No Work Log Entries Found</string>
+</resources>

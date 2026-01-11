@@ -1,4 +1,4 @@
-package com.jyotimoykashyap.trackie.models
+package com.jyotimoykashyap.trackie.domain.entity
 
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.descriptors.PrimitiveKind
@@ -10,7 +10,7 @@ import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
 @OptIn(ExperimentalTime::class)
-class InstantSerializer: KSerializer<Instant> {
+class InstantSerializer : KSerializer<Instant> {
     override val descriptor: SerialDescriptor
         get() = PrimitiveSerialDescriptor("Instant", PrimitiveKind.STRING)
 

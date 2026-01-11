@@ -1,7 +1,7 @@
 package com.jyotimoykashyap.trackie.util
 
-import com.jyotimoykashyap.trackie.models.DateEntry
-import com.jyotimoykashyap.trackie.models.TimeEntry
+import com.jyotimoykashyap.trackie.domain.entity.DateEntry
+import com.jyotimoykashyap.trackie.domain.entity.TimeEntry
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.minus

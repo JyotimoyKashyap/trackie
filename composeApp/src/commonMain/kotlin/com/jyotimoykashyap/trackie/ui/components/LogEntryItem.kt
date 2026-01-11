@@ -3,7 +3,6 @@ package com.jyotimoykashyap.trackie.ui.components
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentWidth
@@ -18,7 +17,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.jyotimoykashyap.trackie.models.TimeEntry
+import com.jyotimoykashyap.trackie.domain.entity.TimeEntry
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Duration.Companion.seconds
@@ -81,7 +80,8 @@ private fun formatInstant(instant: Instant): String {
     val localDateTime = kotlinxInstant.toLocalDateTime(systemTimeZone)
 
     // 4. Manually build the formatted string
-    val dayOfWeek = localDateTime.dayOfWeek.name.take(3).lowercase().replaceFirstChar { it.titlecase() }
+    val dayOfWeek =
+        localDateTime.dayOfWeek.name.take(3).lowercase().replaceFirstChar { it.titlecase() }
     val dayOfMonth = localDateTime.day.toString().padStart(2, '0')
     val month = localDateTime.month.name.take(3).lowercase().replaceFirstChar { it.titlecase() }
     val year = localDateTime.year

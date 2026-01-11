@@ -1,4 +1,4 @@
-package com.jyotimoykashyap.trackie.ui
+package com.jyotimoykashyap.trackie.ui.timer
 
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -21,27 +21,31 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.jyotimoykashyap.trackie.ui.main.TimerViewModel
+import org.jetbrains.compose.resources.stringResource
+import trackie.composeapp.generated.resources.Res
+import trackie.composeapp.generated.resources.timer_input_question
 
 // Extract the original UI into its own Composable for cleanliness
 @Composable
-fun TimerScreen(viewModel: TimerViewModel) {
-    val isRunning by viewModel.isRunning
-    val elapsedTime by viewModel.elapsedTimeFormatted
-    val description by viewModel.description
+fun TimerScreen(
+    isRunning: Boolean,
+    elapsedTime: String,
+    description: String,
+    onDescriptionChange: (String) -> Unit,
+    onToggleTimer: () -> Unit,
+    modifier: Modifier = Modifier
+) {
 
     Column(
-        modifier = Modifier.fillMaxSize().padding(32.dp),
+        modifier = modifier.fillMaxSize().padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        // Time display
         Text(
             text = elapsedTime,
             fontSize = 60.sp,
@@ -50,11 +54,10 @@ fun TimerScreen(viewModel: TimerViewModel) {
 
         Spacer(Modifier.height(32.dp))
 
-        // Description Text Field
         OutlinedTextField(
             value = description,
-            onValueChange = { viewModel.description.value = it },
-            label = { Text("What are you working on?") },
+            onValueChange = { onDescriptionChange(it) },
+            label = { Text(stringResource(Res.string.timer_input_question)) },
             modifier = Modifier.fillMaxWidth(),
             enabled = !isRunning
         )
@@ -62,7 +65,7 @@ fun TimerScreen(viewModel: TimerViewModel) {
         Spacer(Modifier.height(32.dp))
 
         IconButton(
-            onClick = { viewModel.toggleTimer() },
+            onClick = { onToggleTimer() },
             modifier = Modifier
                 .wrapContentSize()
                 .border(1.dp, Color.Gray, CircleShape)

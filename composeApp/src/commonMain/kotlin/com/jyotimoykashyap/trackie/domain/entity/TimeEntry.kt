@@ -1,4 +1,4 @@
-package com.jyotimoykashyap.trackie.models
+package com.jyotimoykashyap.trackie.domain.entity
 
 
 import kotlinx.serialization.Serializable
@@ -7,7 +7,8 @@ import kotlin.time.Instant
 
 
 @Serializable
-data class TimeEntry @OptIn(ExperimentalTime::class) constructor(
+@OptIn(ExperimentalTime::class)
+data class TimeEntry(
     @Serializable(with = InstantSerializer::class)
     val startTime: Instant,
     @Serializable(with = InstantSerializer::class)
